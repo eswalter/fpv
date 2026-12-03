@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>FPV Deal Radar</title>
+<style>
+:root{--bg:#f5f6f8;--card:#fff;--tx:#14171c;--mu:#667085;--ac:#ff5a1f;--gr:#0a8f4e;--bd:#e3e6eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0f1115;--card:#181b21;--tx:#eef0f3;--mu:#98a1b0;--ac:#ff7a45;--gr:#3ddc84;--bd:#2a2f38;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0f1115;--card:#181b21;--tx:#eef0f3;--mu:#98a1b0;--ac:#ff7a45;--gr:#3ddc84;--bd:#2a2f38;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:16px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}.logo b{color:var(--ac)}
+nav a{color:var(--mu);text-decoration:none;font-weight:600;margin-right:14px}nav a.on{color:var(--tx)}
+.top-s{flex:1;min-width:180px;max-width:420px;margin-left:auto}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+main{max-width:1150px;margin:0 auto;padding:20px}
+.note{background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1px solid var(--ac);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+h1{font-size:28px;margin:6px 0;letter-spacing:-.02em}h2{font-size:19px;margin:26px 0 12px}
+.sub{color:var(--mu);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;position:relative}
+.card:hover{border-color:var(--ac)}
+.cat{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);font-weight:700}
+.nm{font-weight:700}
+.tot{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.brk{font-size:13px;color:var(--mu)}.brk b{color:var(--tx)}
+.badge{position:absolute;top:12px;right:12px;background:var(--gr);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.tags{display:flex;gap:4px;flex-wrap:wrap}.tg{font-size:11px;border:1px solid var(--bd);border-radius:99px;padding:1px 8px;color:var(--mu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap}.row>*{flex:1;min-width:160px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;font-weight:600;cursor:pointer;text-align:center}.tile:hover{border-color:var(--ac)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:20px}
+#modal.open{display:flex}
+.box{background:var(--bg);border-radius:16px;max-width:760px;width:100%;padding:20px;position:relative}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--tx);font-size:26px;cursor:pointer}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-size:12px;text-transform:uppercase}
+td.t{font-weight:800;font-size:16px}
+a.go{background:var(--ac);color:#fff;text-decoration:none;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px}
+.why{font-size:12px;color:var(--gr);font-weight:600}
+.empty{color:var(--mu);padding:30px;text-align:center}
+</style></head><body>
+<header><div class="logo">FPV<b>Radar</b></div>
+<nav><a href="#home" id="n-home">Deals</a><a href="#search" id="n-search">Search</a></nav>
+<div class="top-s"><input id="q0" placeholder="Search a product or model…" aria-label="Search"></div></header>
+<main id="app"></main>
+<div id="modal"><div class="box" id="mbox"></div></div>
+<script>
+// ---- Data: [name, category, MSRP, tags] (demo catalog; prices below are generated demo numbers) ----
+const CATS=["Goggles","Flight Controller","ESC","Motors","VTX","Antenna","GPS","Camera","Action Cam","Frame","Receiver","Radio","Battery","Charger","Props","Complete Drone"];
+const P=[
+["DJI Goggles 3","Goggles",499,"slim,digital,dji,oled"],["Walksnail Goggles L","Goggles",449,"slim,digital,walksnail,oled"],
+["Skyzone Cobra X V2","Goggles",369,"box,analog,diversity,fov-wide"],["Eachine EV800D","Goggles",129,"box,analog,budget,diversity"],
+["Fat Shark Scout","Goggles",199,"slim,analog,compact"],["Skyzone SKY04X Pro","Goggles",419,"box,analog,oled,diversity"],
+["SpeedyBee F405 V4 Stack","Flight Controller",75,"5in,stack,budget,bluetooth"],["Holybro Kakute H7 V2","Flight Controller",70,"5in,h7,stack"],
+["Flywoo GOKU F722 Mini","Flight Controller",60,"cinewhoop,f7,stack"],["iFlight BLITZ Whoop AIO","Flight Controller",55,"whoop,aio,budget"],
+["SpeedyBee 55A 4-in-1 ESC","ESC",50,"5in,budget,stack"],["T-Motor F55A Pro II","ESC",90,"5in,premium,stack"],
+["T-Motor Velox V2306","Motors",110,"5in,freestyle,premium"],["iFlight XING2 2207","Motors",95,"5in,freestyle,mid"],["EMAX ECO II 2306","Motors",60,"5in,budget,freestyle"],
+["Rush Tank Ultimate Plus","VTX",55,"analog,high-power,5in"],["TBS Unify Pro32 HV","VTX",65,"analog,premium,5in"],
+["DJI O4 Air Unit Pro","VTX",249,"digital,dji,5in,premium"],["Walksnail Avatar HD Pro Kit","VTX",130,"digital,walksnail,mid"],
+["Lumenier AXII 2 Stubby","Antenna",25,"5.8ghz,stubby,premium"],["TrueRC X-AIR MK II","Antenna",30,"5.8ghz,long-range,premium"],
+["Foxeer Lollipop 4","Antenna",12,"5.8ghz,budget,compact"],["ImmersionRC SpiroNet Patch","Antenna",35,"5.8ghz,patch,long-range"],
+["Beitian BN-220 GPS","GPS",15,"budget,m8"],["Matek M10Q-5883","GPS",25,"m10,compass,mid"],["HGLRC M100-5883","GPS",20,"m10,compass,budget"],
+["Caddx Ratel 2","Camera",30,"analog,low-light,5in"],["Foxeer Razer Mini","Camera",28,"analog,compact,freestyle"],["RunCam Phoenix 2","Camera",35,"analog,freestyle,premium"],
+["GoPro HERO13 Black","Action Cam",399,"premium,4k,cinematic"],["Insta360 GO 3S","Action Cam",399,"compact,lightweight,cinematic"],
+["TBS Source One V5","Frame",40,"5in,freestyle,budget"],["Armattan Chameleon 5\"","Frame",75,"5in,freestyle,premium"],["iFlight Protek35 Frame","Frame",30,"cinewhoop,3.5in,budget"],
+["RadioMaster RP2 ELRS","Receiver",20,"elrs,budget,2.4ghz"],["TBS Crossfire Nano RX","Receiver",30,"crossfire,long-range,premium"],
+["RadioMaster Boxer ELRS","Radio",170,"full-size,elrs,gimbals-hall"],["RadioMaster Pocket","Radio",90,"compact,elrs,budget"],["TBS Tango 2","Radio",200,"compact,crossfire,premium"],
+["Tattu R-Line 6S 1550mAh","Battery",30,"6s,5in,high-discharge"],["CNHL Black Series 6S 1100mAh","Battery",22,"6s,budget,5in"],
+["ISDT Q6 Nano","Charger",55,"compact,budget,balance"],["ToolkitRC M7","Charger",110,"premium,high-power,balance"],
+["HQProp Ethix S5","Props",5,"5in,freestyle,tri-blade"],["Gemfan Hurricane 51466","Props",3,"5in,budget,tri-blade"],
+["BetaFPV Cetus Pro Kit","Complete Drone",199,"beginner,rtf,analog,whoop"],["iFlight Nazgul Evoque F5","Complete Drone",389,"5in,freestyle,bnf,digital"],["DJI Avata 2","Complete Drone",489,"cinewhoop,digital,rtf,dji,beginner"]
+].map((a,i)=>({id:"p"+i,name:a[0],cat:a[1],msrp:a[2],tags:a[3].split(",")}));
+const S=[["GetFPV",.88,1,7.99,99,"https://www.getfpv.com/catalogsearch/result/?q="],["RaceDayQuads",.9,1,6.99,75,"https://www.racedayquads.com/search?q="],
+["Pyrodrone",.87,.99,8.99,100,"https://pyrodrone.com/search?q="],["Banggood",.78,.95,5.99,60,"https://www.banggood.com/search/Q.html"],
+["AliExpress",.7,.92,3.99,30,"https://www.aliexpress.com/wholesale?SearchText="],["Amazon",.92,1.08,5.99,35,"https://www.amazon.com/s?k="]];
+const OPP=[["box","slim"],["analog","digital"],["budget","premium"],["compact","full-size"],["freestyle","cinewhoop"]];
+const h=s=>{let x=7;for(const c of s)x=(x*31+c.charCodeAt(0))>>>0;return x};
+const $=n=>"$"+n.toFixed(2);
+P.forEach(p=>{p.ls=S.map(s=>[s,h(p.id+s[0])]).sort((a,b)=>a[1]-b[1]).slice(0,4).map(([s])=>{
+ const f=s[1]+(s[2]-s[1])*((h(p.id+s[0]+"p")%100)/100);const price=Math.max(1,Math.round(p.msrp*f)-.01);
+ const ship=price>=s[4]?0:s[3];const url=s[5].includes("Q")?s[5].replace("Q",encodeURIComponent(p.name)):s[5]+encodeURIComponent(p.name);
+ return{store:s[0],price,ship,total:price+ship,url}}).sort((a,b)=>a.total-b.total);
+ p.best=p.ls[0];p.off=Math.round((1-p.best.price/p.msrp)*100)});
+const byId=Object.fromEntries(P.map(p=>[p.id,p]));
+// ---- UI ----
+const app=document.getElementById("app");let st={cat:"All",q:"",sort:"total",tag:""};
+function card(p){return`<div class="card" data-id="${p.id}">${p.off>0?`<span class="badge">-${p.off}%</span>`:""}<div class="cat">${p.cat}</div><div class="nm">${p.name}</div>
+<div class="tot">${$(p.best.total)}</div><div class="brk">Sale <b>${$(p.best.price)}</b> + Shipping <b>${p.best.ship?$(p.best.ship):"FREE"}</b> = <b>${$(p.best.total)}</b> total</div>
+<div class="brk">at ${p.best.store} · MSRP ${$(p.msrp)}</div><div class="tags">${p.tags.slice(0,3).map(t=>`<span class="tg">${t}</span>`).join("")}</div></div>`}
+function home(){const top=[...P].sort((a,b)=>b.off-a.off).slice(0,8);
+app.innerHTML=`<div class="note"><b>Demo data.</b> Prices below are generated sample numbers to show how the site works. Each “View” link opens a real search on that store so you can check live pricing.</div>
+<h1>Best FPV deals right now</h1><p class="sub">Lowest total price (item + shipping) across stores, ranked by discount off MSRP.</p><div class="grid">${top.map(card).join("")}</div>
+<h2>Browse by part</h2><div class="tiles">${CATS.map(c=>`<div class="tile" data-cat="${c}">${c}</div>`).join("")}</div>`}
+function search(){const tags=[...new Set(P.filter(p=>st.cat=="All"||p.cat==st.cat).flatMap(p=>p.tags))].sort();
+app.innerHTML=`<h1>Search parts</h1><div class="row"><input id="q1" placeholder="Search model or keyword (e.g. Cobra, 5in, digital)" value="${st.q}">
+<select id="so"><option value="total">Sort: lowest total price</option><option value="off">Sort: biggest discount</option><option value="name">Sort: name</option></select></div>
+<div class="chips">${["All",...CATS].map(c=>`<button class="chip ${st.cat==c?"on":""}" data-c="${c}">${c}</button>`).join("")}</div>
+<div class="chips">${tags.map(t=>`<button class="chip ${st.tag==t?"on":""}" data-t="${t}">${t}</button>`).join("")}</div><div id="res"></div>`;
+document.getElementById("so").value=st.sort;results()}
+function results(){const q=st.q.toLowerCase().trim();let r=P.filter(p=>(st.cat=="All"||p.cat==st.cat)&&(!st.tag||p.tags.includes(st.tag))&&(!q||q.split(/\s+/).every(w=>(p.name+" "+p.cat+" "+p.tags.join(" ")).toLowerCase().includes(w))));
+r.sort((a,b)=>st.sort=="off"?b.off-a.off:st.sort=="name"?a.name.localeCompare(b.name):a.best.total-b.best.total);
+document.getElementById("res").innerHTML=r.length?`<p class="sub">${r.length} product${r.length>1?"s":""}</p><div class="grid">${r.map(card).join("")}</div>`:`<div class="empty">No matches. Try a broader term.</div>`}
+function recs(p){const sc=P.filter(o=>o.id!=p.id).map(o=>{const sh=o.tags.filter(t=>p.tags.includes(t));return{o,sh,s:sh.length*2+(o.cat==p.cat?1:0)}}).filter(x=>x.s>1).sort((a,b)=>b.s-a.s||a.o.best.total-b.o.best.total).slice(0,4);
+const alt=[];OPP.forEach(([a,b])=>{[[a,b],[b,a]].forEach(([x,y])=>{if(p.tags.includes(x)){const o=P.find(o=>o.cat==p.cat&&o.id!=p.id&&o.tags.includes(y));if(o)alt.push({o,why:`${y} instead of ${x}`})}})});
+return`<h2>You might also like</h2><div class="grid">${recs0(sc)}</div>`+(alt.length?`<h2>Prefer a different style?</h2><div class="grid">${alt.slice(0,3).map(a=>card(a.o).replace('<div class="cat">',`<div class="why">${a.why}</div><div class="cat">`)).join("")}</div>`:"")}
+function recs0(sc){return sc.map(x=>card(x.o).replace('<div class="cat">',`<div class="why">Shares: ${x.sh.slice(0,3).join(", ")||x.o.cat}</div><div class="cat">`)).join("")}
+function open_(id){const p=byId[id];document.getElementById("mbox").innerHTML=`<button class="x" aria-label="Close">×</button><div class="cat">${p.cat}</div><h1>${p.name}</h1>
+<div class="tags">${p.tags.map(t=>`<span class="tg">${t}</span>`).join("")}</div><p class="brk">MSRP ${$(p.msrp)} · Best total <b>${$(p.best.total)}</b></p>
+<div class="tw"><table><tr><th>Store</th><th>Sale price</th><th>Shipping</th><th>Total</th><th></th></tr>${p.ls.map((l,i)=>`<tr><td>${l.store}${i==0?' <span class="why">BEST</span>':""}</td><td>${$(l.price)}</td><td>${l.ship?$(l.ship):"FREE"}</td><td class="t">${$(l.total)}</td><td><a class="go" href="${l.url}" target="_blank" rel="noopener">View</a></td></tr>`).join("")}</table></div>${recs(p)}`;
+document.getElementById("modal").classList.add("open")}
+document.addEventListener("click",e=>{const t=e.target;
+ if(t.closest(".x")||t.id=="modal")return document.getElementById("modal").classList.remove("open");
+ const c=t.closest(".card");if(c)return open_(c.dataset.id);
+ if(t.dataset.cat){st.cat=t.dataset.cat;st.tag="";location.hash="search";return route()}
+ if(t.dataset.c){st.cat=t.dataset.c;st.tag="";search()}
+ if(t.dataset.t){st.tag=st.tag==t.dataset.t?"":t.dataset.t;search()}});
+document.addEventListener("input",e=>{if(e.target.id=="q0"||e.target.id=="q1"){st.q=e.target.value;if(location.hash!="#search"){location.hash="search"}else{results();const o=document.getElementById("q1");if(o&&o!==e.target)o.value=st.q}}
+ if(e.target.id=="so"){st.sort=e.target.value;results()}});
+function route(){const s=location.hash=="#search";document.getElementById("n-home").className=s?"":"on";document.getElementById("n-search").className=s?"on":"";
+ document.getElementById("q0").value=st.q;s?search():home();window.scrollTo(0,0)}
+addEventListener("hashchange",route);route();
+</script></body></html>
