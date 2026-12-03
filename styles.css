@@ -1,0 +1,43 @@
+:root{--bg:#f5f6f8;--card:#fff;--tx:#14171c;--mu:#667085;--ac:#ff5a1f;--gr:#0a8f4e;--rd:#d92d20;--bd:#e3e6eb;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1115;--card:#181b21;--tx:#eef0f3;--mu:#98a1b0;--ac:#ff7a45;--gr:#3ddc84;--rd:#ff6b5e;--bd:#2a2f38;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:16px;align-items:center;padding:12px 20px;flex-wrap:wrap}
+.logo{font-weight:800;font-size:18px;letter-spacing:-.02em}.logo b{color:var(--ac)}
+nav a{color:var(--mu);text-decoration:none;font-weight:600;margin-right:14px}nav a.on{color:var(--tx)}
+.top-s{flex:1;min-width:180px;max-width:420px;margin-left:auto}
+input,select{width:100%;padding:10px 12px;border:1px solid var(--bd);border-radius:10px;background:var(--bg);color:var(--tx);font:inherit}
+input[type=checkbox]{width:auto}
+main{max-width:1150px;margin:0 auto;padding:20px}
+.note{background:color-mix(in srgb,var(--ac) 12%,var(--card));border:1px solid var(--ac);border-radius:10px;padding:10px 14px;font-size:13px;margin-bottom:18px}
+h1{font-size:28px;margin:6px 0;letter-spacing:-.02em}h2{font-size:19px;margin:26px 0 12px}
+.sub{color:var(--mu);margin:0 0 16px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(235px,1fr));gap:14px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:14px;padding:14px;cursor:pointer;display:flex;flex-direction:column;gap:6px;position:relative}
+.card:hover{border-color:var(--ac)}
+.cat{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--mu);font-weight:700}
+.nm{font-weight:700}
+.tot{font-size:26px;font-weight:800;letter-spacing:-.02em}
+.brk{font-size:13px;color:var(--mu)}.brk b{color:var(--tx)}
+.badge{position:absolute;top:12px;right:12px;background:var(--gr);color:#fff;font-size:12px;font-weight:700;border-radius:99px;padding:2px 8px}
+.tags{display:flex;gap:4px;flex-wrap:wrap}.tg{font-size:11px;border:1px solid var(--bd);border-radius:99px;padding:1px 8px;color:var(--mu)}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:10px 0}
+.chip{border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:99px;padding:6px 12px;font:inherit;font-size:13px;cursor:pointer}
+.chip.on{background:var(--ac);border-color:var(--ac);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.row>*{flex:1;min-width:160px}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px}
+.tile{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:14px;font-weight:600;cursor:pointer;text-align:center}.tile:hover{border-color:var(--ac)}
+#modal{position:fixed;inset:0;background:rgba(0,0,0,.55);display:none;align-items:flex-start;justify-content:center;overflow:auto;z-index:20;padding:20px}
+#modal.open{display:flex}
+.box{background:var(--bg);border-radius:16px;max-width:760px;width:100%;padding:20px;position:relative}
+.x{position:absolute;top:12px;right:14px;background:none;border:0;color:var(--tx);font-size:26px;cursor:pointer}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;margin:10px 0;font-size:14px}
+th,td{text-align:left;padding:9px 8px;border-bottom:1px solid var(--bd);white-space:nowrap}th{color:var(--mu);font-size:12px;text-transform:uppercase}
+td.t{font-weight:800;font-size:16px}
+a.go{background:var(--ac);color:#fff;text-decoration:none;border-radius:8px;padding:6px 12px;font-weight:700;font-size:13px}
+a.go.s{background:none;color:var(--mu);border:1px solid var(--bd)}
+.why{font-size:12px;color:var(--gr);font-weight:600}.bad{color:var(--rd);font-weight:600}
+.empty{color:var(--mu);padding:30px;text-align:center}
+.bgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:12px}
+.bgrid label{font-size:12px;font-weight:700;text-transform:uppercase;color:var(--mu);display:block;margin-bottom:4px}
+.chk{display:flex;gap:8px;align-items:center;flex:0 0 auto;font-weight:600;cursor:pointer}

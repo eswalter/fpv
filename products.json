@@ -1,0 +1,867 @@
+{
+ "stores": [
+  {
+   "name": "GetFPV",
+   "flat": 7.99,
+   "free": 99,
+   "search": "https://www.getfpv.com/catalogsearch/result/?q={q}"
+  },
+  {
+   "name": "RaceDayQuads",
+   "flat": 6.99,
+   "free": 75,
+   "search": "https://www.racedayquads.com/search?q={q}"
+  },
+  {
+   "name": "Pyrodrone",
+   "flat": 8.99,
+   "free": 100,
+   "search": "https://pyrodrone.com/search?q={q}"
+  },
+  {
+   "name": "Banggood",
+   "flat": 5.99,
+   "free": 60,
+   "search": "https://www.banggood.com/search/{q}.html"
+  },
+  {
+   "name": "AliExpress",
+   "flat": 3.99,
+   "free": 30,
+   "search": "https://www.aliexpress.com/wholesale?SearchText={q}"
+  },
+  {
+   "name": "Amazon",
+   "flat": 5.99,
+   "free": 35,
+   "search": "https://www.amazon.com/s?k={q}"
+  }
+ ],
+ "products": [
+  {
+   "id": "p0",
+   "name": "DJI Goggles 3",
+   "cat": "Goggles",
+   "msrp": 499,
+   "tags": [
+    "slim",
+    "digital",
+    "dji",
+    "oled"
+   ],
+   "compat": {
+    "vid": [
+     "dji"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p1",
+   "name": "Walksnail Goggles L",
+   "cat": "Goggles",
+   "msrp": 449,
+   "tags": [
+    "slim",
+    "digital",
+    "walksnail",
+    "oled"
+   ],
+   "compat": {
+    "vid": [
+     "walksnail"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p2",
+   "name": "Skyzone Cobra X V2",
+   "cat": "Goggles",
+   "msrp": 369,
+   "tags": [
+    "box",
+    "analog",
+    "diversity",
+    "fov-wide"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p3",
+   "name": "Eachine EV800D",
+   "cat": "Goggles",
+   "msrp": 129,
+   "tags": [
+    "box",
+    "analog",
+    "budget",
+    "diversity"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p4",
+   "name": "Fat Shark Scout",
+   "cat": "Goggles",
+   "msrp": 199,
+   "tags": [
+    "slim",
+    "analog",
+    "compact"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p5",
+   "name": "Skyzone SKY04X Pro",
+   "cat": "Goggles",
+   "msrp": 419,
+   "tags": [
+    "box",
+    "analog",
+    "oled",
+    "diversity"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p6",
+   "name": "SpeedyBee F405 V4 Stack",
+   "cat": "Flight Controller",
+   "msrp": 75,
+   "tags": [
+    "5in",
+    "stack",
+    "budget",
+    "bluetooth"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ],
+    "mount": [
+     "30"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p7",
+   "name": "Holybro Kakute H7 V2",
+   "cat": "Flight Controller",
+   "msrp": 70,
+   "tags": [
+    "5in",
+    "h7",
+    "stack"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ],
+    "mount": [
+     "30"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p8",
+   "name": "Flywoo GOKU F722 Mini",
+   "cat": "Flight Controller",
+   "msrp": 60,
+   "tags": [
+    "cinewhoop",
+    "f7",
+    "stack"
+   ],
+   "compat": {
+    "size": [
+     "3.5"
+    ],
+    "mount": [
+     "25"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p9",
+   "name": "iFlight BLITZ Whoop AIO",
+   "cat": "Flight Controller",
+   "msrp": 55,
+   "tags": [
+    "whoop",
+    "aio",
+    "budget"
+   ],
+   "compat": {
+    "size": [
+     "whoop"
+    ],
+    "mount": [
+     "aio"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p10",
+   "name": "SpeedyBee 55A 4-in-1 ESC",
+   "cat": "ESC",
+   "msrp": 50,
+   "tags": [
+    "5in",
+    "budget",
+    "stack"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ],
+    "mount": [
+     "30"
+    ],
+    "cells": [
+     "4",
+     "5",
+     "6"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p11",
+   "name": "T-Motor F55A Pro II",
+   "cat": "ESC",
+   "msrp": 90,
+   "tags": [
+    "5in",
+    "premium",
+    "stack"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ],
+    "mount": [
+     "30"
+    ],
+    "cells": [
+     "4",
+     "5",
+     "6"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p12",
+   "name": "T-Motor Velox V2306",
+   "cat": "Motors",
+   "msrp": 110,
+   "tags": [
+    "5in",
+    "freestyle",
+    "premium"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p13",
+   "name": "iFlight XING2 2207",
+   "cat": "Motors",
+   "msrp": 95,
+   "tags": [
+    "5in",
+    "freestyle",
+    "mid"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p14",
+   "name": "EMAX ECO II 2306",
+   "cat": "Motors",
+   "msrp": 60,
+   "tags": [
+    "5in",
+    "budget",
+    "freestyle"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p15",
+   "name": "Rush Tank Ultimate Plus",
+   "cat": "VTX",
+   "msrp": 55,
+   "tags": [
+    "analog",
+    "high-power",
+    "5in"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p16",
+   "name": "TBS Unify Pro32 HV",
+   "cat": "VTX",
+   "msrp": 65,
+   "tags": [
+    "analog",
+    "premium",
+    "5in"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p17",
+   "name": "DJI O4 Air Unit Pro",
+   "cat": "VTX",
+   "msrp": 249,
+   "tags": [
+    "digital",
+    "dji",
+    "5in",
+    "premium"
+   ],
+   "compat": {
+    "vid": [
+     "dji"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p18",
+   "name": "Walksnail Avatar HD Pro Kit",
+   "cat": "VTX",
+   "msrp": 130,
+   "tags": [
+    "digital",
+    "walksnail",
+    "mid"
+   ],
+   "compat": {
+    "vid": [
+     "walksnail"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p19",
+   "name": "Lumenier AXII 2 Stubby",
+   "cat": "Antenna",
+   "msrp": 25,
+   "tags": [
+    "5.8ghz",
+    "stubby",
+    "premium"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p20",
+   "name": "TrueRC X-AIR MK II",
+   "cat": "Antenna",
+   "msrp": 30,
+   "tags": [
+    "5.8ghz",
+    "long-range",
+    "premium"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p21",
+   "name": "Foxeer Lollipop 4",
+   "cat": "Antenna",
+   "msrp": 12,
+   "tags": [
+    "5.8ghz",
+    "budget",
+    "compact"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p22",
+   "name": "ImmersionRC SpiroNet Patch",
+   "cat": "Antenna",
+   "msrp": 35,
+   "tags": [
+    "5.8ghz",
+    "patch",
+    "long-range"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p23",
+   "name": "Beitian BN-220 GPS",
+   "cat": "GPS",
+   "msrp": 15,
+   "tags": [
+    "budget",
+    "m8"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p24",
+   "name": "Matek M10Q-5883",
+   "cat": "GPS",
+   "msrp": 25,
+   "tags": [
+    "m10",
+    "compass",
+    "mid"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p25",
+   "name": "HGLRC M100-5883",
+   "cat": "GPS",
+   "msrp": 20,
+   "tags": [
+    "m10",
+    "compass",
+    "budget"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p26",
+   "name": "Caddx Ratel 2",
+   "cat": "Camera",
+   "msrp": 30,
+   "tags": [
+    "analog",
+    "low-light",
+    "5in"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p27",
+   "name": "Foxeer Razer Mini",
+   "cat": "Camera",
+   "msrp": 28,
+   "tags": [
+    "analog",
+    "compact",
+    "freestyle"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p28",
+   "name": "RunCam Phoenix 2",
+   "cat": "Camera",
+   "msrp": 35,
+   "tags": [
+    "analog",
+    "freestyle",
+    "premium"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p29",
+   "name": "GoPro HERO13 Black",
+   "cat": "Action Cam",
+   "msrp": 399,
+   "tags": [
+    "premium",
+    "4k",
+    "cinematic"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p30",
+   "name": "Insta360 GO 3S",
+   "cat": "Action Cam",
+   "msrp": 399,
+   "tags": [
+    "compact",
+    "lightweight",
+    "cinematic"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p31",
+   "name": "TBS Source One V5",
+   "cat": "Frame",
+   "msrp": 40,
+   "tags": [
+    "5in",
+    "freestyle",
+    "budget"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ],
+    "mount": [
+     "30"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p32",
+   "name": "Armattan Chameleon 5-inch",
+   "cat": "Frame",
+   "msrp": 75,
+   "tags": [
+    "5in",
+    "freestyle",
+    "premium"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ],
+    "mount": [
+     "30"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p33",
+   "name": "iFlight Protek35 Frame",
+   "cat": "Frame",
+   "msrp": 30,
+   "tags": [
+    "cinewhoop",
+    "3.5in",
+    "budget"
+   ],
+   "compat": {
+    "size": [
+     "3.5"
+    ],
+    "mount": [
+     "25"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p34",
+   "name": "RadioMaster RP2 ELRS",
+   "cat": "Receiver",
+   "msrp": 20,
+   "tags": [
+    "elrs",
+    "budget",
+    "2.4ghz"
+   ],
+   "compat": {
+    "proto": [
+     "elrs"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p35",
+   "name": "TBS Crossfire Nano RX",
+   "cat": "Receiver",
+   "msrp": 30,
+   "tags": [
+    "crossfire",
+    "long-range",
+    "premium"
+   ],
+   "compat": {
+    "proto": [
+     "crossfire"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p36",
+   "name": "RadioMaster Boxer ELRS",
+   "cat": "Radio",
+   "msrp": 170,
+   "tags": [
+    "full-size",
+    "elrs",
+    "gimbals-hall"
+   ],
+   "compat": {
+    "proto": [
+     "elrs"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p37",
+   "name": "RadioMaster Pocket",
+   "cat": "Radio",
+   "msrp": 90,
+   "tags": [
+    "compact",
+    "elrs",
+    "budget"
+   ],
+   "compat": {
+    "proto": [
+     "elrs"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p38",
+   "name": "TBS Tango 2",
+   "cat": "Radio",
+   "msrp": 200,
+   "tags": [
+    "compact",
+    "crossfire",
+    "premium"
+   ],
+   "compat": {
+    "proto": [
+     "crossfire"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p39",
+   "name": "Tattu R-Line 6S 1550mAh",
+   "cat": "Battery",
+   "msrp": 30,
+   "tags": [
+    "6s",
+    "5in",
+    "high-discharge"
+   ],
+   "compat": {
+    "cells": [
+     "6"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p40",
+   "name": "CNHL Black Series 6S 1100mAh",
+   "cat": "Battery",
+   "msrp": 22,
+   "tags": [
+    "6s",
+    "budget",
+    "5in"
+   ],
+   "compat": {
+    "cells": [
+     "6"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p41",
+   "name": "ISDT Q6 Nano",
+   "cat": "Charger",
+   "msrp": 55,
+   "tags": [
+    "compact",
+    "budget",
+    "balance"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p42",
+   "name": "ToolkitRC M7",
+   "cat": "Charger",
+   "msrp": 110,
+   "tags": [
+    "premium",
+    "high-power",
+    "balance"
+   ],
+   "compat": {},
+   "urls": {}
+  },
+  {
+   "id": "p43",
+   "name": "HQProp Ethix S5",
+   "cat": "Props",
+   "msrp": 5,
+   "tags": [
+    "5in",
+    "freestyle",
+    "tri-blade"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p44",
+   "name": "Gemfan Hurricane 51466",
+   "cat": "Props",
+   "msrp": 3,
+   "tags": [
+    "5in",
+    "budget",
+    "tri-blade"
+   ],
+   "compat": {
+    "size": [
+     "5"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p45",
+   "name": "BetaFPV Cetus Pro Kit",
+   "cat": "Complete Drone",
+   "msrp": 199,
+   "tags": [
+    "beginner",
+    "rtf",
+    "analog",
+    "whoop"
+   ],
+   "compat": {
+    "vid": [
+     "analog"
+    ],
+    "size": [
+     "whoop"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p46",
+   "name": "iFlight Nazgul Evoque F5",
+   "cat": "Complete Drone",
+   "msrp": 389,
+   "tags": [
+    "5in",
+    "freestyle",
+    "bnf",
+    "digital"
+   ],
+   "compat": {
+    "vid": [
+     "dji"
+    ],
+    "size": [
+     "5"
+    ]
+   },
+   "urls": {}
+  },
+  {
+   "id": "p47",
+   "name": "DJI Avata 2",
+   "cat": "Complete Drone",
+   "msrp": 489,
+   "tags": [
+    "cinewhoop",
+    "digital",
+    "rtf",
+    "dji",
+    "beginner"
+   ],
+   "compat": {
+    "vid": [
+     "dji"
+    ]
+   },
+   "urls": {}
+  }
+ ]
+}
